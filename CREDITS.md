@@ -10,7 +10,7 @@
 
 ## 画面
 
-转圈是 `assets/frames/frame-0.png` 到 `frame-3.png`，顺序即播放顺序，每帧 100ms，一圈 0.4 秒。动作序列在 `assets/actions/`，使用 PNG 逐帧，不使用 GIF。素材按原样复制，没有重裁、描边、重排或重画。
+转圈是 `assets/frames/frame-0.png` 到 `frame-3.png`，顺序即播放顺序，每帧 100ms，一圈 0.4 秒。动作序列在 `assets/actions/`，使用 PNG 逐帧，不使用 GIF。素材按原样复制，没有重裁、描边、重排或重画。仓库里不再保留生成或重画的精灵图。
 
 本包没有 Saber Alter 彩蛋。
 

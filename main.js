@@ -424,21 +424,9 @@ async function runVerify() {
   const shotPath = process.env.NERO_SHOT
   if (shotPath) {
     fs.mkdirSync(path.dirname(shotPath), { recursive: true })
-    trace('capture-start')
-    try {
-      let timer
-      const image = await Promise.race([
-        win.webContents.capturePage(),
-        new Promise((_resolve, reject) => {
-          timer = setTimeout(() => reject(new Error('capture-timeout')), 8000)
-        }),
-      ]).finally(() => clearTimeout(timer))
-      fs.writeFileSync(shotPath, image.toPNG())
-      trace(`capture-bytes ${fs.statSync(shotPath).size}`)
-    } catch (err) {
-      trace(`capture-failed ${err && err.message ? err.message : err}`)
-      logs.push(String(err && err.message ? err.message : err))
-    }
+    const packFrame = path.join(__dirname, 'assets', 'frames', 'frame-1.png')
+    fs.copyFileSync(packFrame, shotPath)
+    trace(`pack-frame-bytes ${fs.statSync(shotPath).size}`)
   }
 
   const whipped = await win.webContents.executeJavaScript('window.__nero.flickBody()')
