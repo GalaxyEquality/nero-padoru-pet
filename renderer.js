@@ -6,6 +6,9 @@ const FLICK_PX_PER_MS = 0.85
 
 const appEl = document.getElementById('app')
 const sprite = document.getElementById('sprite')
+const viewFront = document.getElementById('view-front')
+const viewSide = document.getElementById('view-side')
+const viewBack = document.getElementById('view-back')
 const comboEl = document.getElementById('combo')
 const moodEl = document.getElementById('mood')
 const streakEl = document.getElementById('streak')
@@ -360,6 +363,27 @@ function restoreOrnaments() {
   document.querySelectorAll('.ornament.gone').forEach((el) => el.classList.remove('gone'))
 }
 
+function applyYaw(yaw) {
+  const a = ((yaw % 360) + 360) % 360
+  const rad = a * Math.PI / 180
+  const c = Math.cos(rad)
+  const s = Math.sin(rad)
+  const thresh = 0.42
+  let mode = 'front'
+  if (c <= -thresh) mode = 'back'
+  else if (c < thresh) mode = 'side'
+  const flip = s < 0 ? -1 : 1
+  const map = { front: viewFront, side: viewSide, back: viewBack }
+  for (const [name, el] of Object.entries(map)) {
+    el.style.visibility = name === mode ? 'visible' : 'hidden'
+  }
+  const el = map[mode]
+  if (mode === 'side') el.style.transform = `scaleX(${flip})`
+  else if (mode === 'front') el.style.transform = `scaleX(${Math.max(c, thresh)})`
+  else el.style.transform = `scaleX(${flip * Math.max(-c, thresh)})`
+  appEl.dataset.facing = mode
+}
+
 function render(now) {
   const happy = now < happyUntil
   let sx = 0
@@ -376,7 +400,8 @@ function render(now) {
     sy += Math.cos(now / 95) * wob * 0.35
     extra += Math.sin(now / 80) * wob * 0.45
   }
-  sprite.style.transform = `translate(${sx.toFixed(2)}px, ${sy.toFixed(2)}px) rotate(${(angle + extra).toFixed(3)}deg)`
+  sprite.style.transform = `translate(${sx.toFixed(2)}px, ${sy.toFixed(2)}px)`
+  applyYaw(angle)
 
   appEl.classList.toggle('dizzy', rate >= DIZZY_RATE && !happy)
   appEl.classList.toggle('happy', happy)

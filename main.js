@@ -421,7 +421,7 @@ async function runVerify() {
   if (spinDelta < -180) spinDelta += 360
   if (spinDelta > 180) spinDelta -= 360
 
-  await win.webContents.executeJavaScript('window.__nero.pose(18)')
+  await win.webContents.executeJavaScript('window.__nero.pose(0)')
   await sleep(80)
   const shotPath = process.env.NERO_SHOT
   if (shotPath) {
