@@ -376,7 +376,7 @@ function render(now) {
     sy += Math.cos(now / 95) * wob * 0.35
     extra += Math.sin(now / 80) * wob * 0.45
   }
-  sprite.setAttribute('transform', `translate(${sx.toFixed(2)} ${sy.toFixed(2)}) rotate(${(angle + extra).toFixed(3)} 120 158)`)
+  sprite.style.transform = `translate(${sx.toFixed(2)}px, ${sy.toFixed(2)}px) rotate(${(angle + extra).toFixed(3)}deg)`
 
   appEl.classList.toggle('dizzy', rate >= DIZZY_RATE && !happy)
   appEl.classList.toggle('happy', happy)
