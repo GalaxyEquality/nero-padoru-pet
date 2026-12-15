@@ -1,8 +1,8 @@
 html,
 body {
   margin: 0;
-  width: 240px;
-  height: 280px;
+  width: 200px;
+  height: 220px;
   overflow: hidden;
   background: transparent;
   user-select: none;
@@ -11,8 +11,8 @@ body {
 
 #app {
   position: relative;
-  width: 240px;
-  height: 280px;
+  width: 200px;
+  height: 220px;
   overflow: hidden;
   cursor: grab;
   font-family: "WenQuanYi Micro Hei", "Droid Sans Fallback", "Noto Sans CJK SC", sans-serif;
@@ -25,9 +25,9 @@ body {
 #ground {
   position: absolute;
   left: 50%;
-  bottom: 8px;
-  width: 128px;
-  height: 16px;
+  bottom: 4px;
+  width: 108px;
+  height: 14px;
   transform: translateX(-50%);
   background: rgba(40, 18, 22, 0.22);
   border-radius: 50%;
@@ -36,33 +36,27 @@ body {
 
 #sprite {
   position: absolute;
-  left: 8px;
-  top: 18px;
-  width: 224px;
-  height: 240px;
+  left: 10px;
+  top: 8px;
+  width: 180px;
+  height: 200px;
   transform-origin: 50% 100%;
 }
 
-#sprite .view {
+#view {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  transform-origin: 50% 70%;
+  image-rendering: auto;
   pointer-events: none;
   -webkit-user-drag: none;
-  visibility: hidden;
-}
-
-#view-front {
-  visibility: visible;
 }
 
 #hit-head,
-#hit-body,
-.ornament {
+#hit-body {
   position: absolute;
 }
 
@@ -79,40 +73,6 @@ body {
   width: 92%;
   height: 50%;
 }
-
-#hat-pom {
-  left: 72%;
-  top: 4%;
-  width: 16px;
-  height: 16px;
-}
-
-#holly {
-  left: 46%;
-  top: 46%;
-  width: 14px;
-  height: 14px;
-}
-
-.spiral-eyes {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.spiral-eyes span {
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 50%, transparent 0 2px, #1c2416 2px 3.2px, transparent 3.2px),
-    conic-gradient(from 20deg, transparent 0 40%, #163016 0 52%, transparent 0 100%);
-  top: 34%;
-}
-
-.spiral-eyes span:first-child { left: 34%; }
-.spiral-eyes span:last-child { left: 52%; }
 
 #fx,
 #streak {
@@ -155,7 +115,7 @@ body {
 #combo {
   top: 2px;
   font-family: "Trebuchet MS", Verdana, "WenQuanYi Micro Hei", sans-serif;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.2px;
   color: #fffdf8;
@@ -175,32 +135,12 @@ body {
 }
 
 #mood {
-  top: 32px;
-  font-size: 14px;
+  top: 28px;
+  font-size: 13px;
   font-weight: 700;
   color: #fff;
   -webkit-text-stroke: 3px #5c3a42;
   paint-order: stroke fill;
-}
-
-.ornament {
-  transition: opacity 140ms linear;
-}
-
-.ornament.gone {
-  opacity: 0;
-}
-
-.spiral-eyes {
-  display: none;
-}
-
-#app.dizzy[data-facing="front"] .spiral-eyes {
-  display: block;
-}
-
-#app.happy .spiral-eyes {
-  display: none;
 }
 
 .heart-wrap {

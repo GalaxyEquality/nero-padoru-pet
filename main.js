@@ -3,8 +3,8 @@ const path = require('path')
 const fs = require('fs')
 const zlib = require('zlib')
 
-const WINDOW_W = 240
-const WINDOW_H = 280
+const WINDOW_W = 200
+const WINDOW_H = 220
 const AUDIO_EXT = new Set(['.mp3', '.wav', '.ogg', '.oga', '.opus', '.m4a', '.aac', '.flac', '.webm'])
 const AUDIO_MIME = {
   '.mp3': 'audio/mpeg',
@@ -413,13 +413,11 @@ async function runVerify() {
   const probe = await win.webContents.executeJavaScript('({href:location.href, has:typeof window.__nero})')
   trace(`probe ${JSON.stringify(probe)}`)
   const before = await win.webContents.executeJavaScript('window.__nero.snapshot()')
-  trace(`spin-before ${before.angle}`)
+  trace(`spin-before clock=${before.spinClock} frame=${before.frame}`)
   await sleep(420)
   const afterSpin = await win.webContents.executeJavaScript('window.__nero.snapshot()')
-  trace(`spin-after ${afterSpin.angle} mode ${afterSpin.mode}`)
-  let spinDelta = afterSpin.angle - before.angle
-  if (spinDelta < -180) spinDelta += 360
-  if (spinDelta > 180) spinDelta -= 360
+  trace(`spin-after clock=${afterSpin.spinClock} frame=${afterSpin.frame} mode ${afterSpin.mode}`)
+  const spinDelta = afterSpin.spinClock - before.spinClock
 
   await win.webContents.executeJavaScript('window.__nero.pose(0)')
   await sleep(80)
@@ -492,7 +490,7 @@ async function runVerify() {
   report.ok = Math.abs(content.width - WINDOW_W) <= 2
     && Math.abs(content.height - WINDOW_H) <= 2
     && report.alwaysOnTop === true
-    && Math.abs(spinDelta) > 20
+    && spinDelta > 200
     && afterWhip.rate > afterSpin.rate + 0.35
     && whipped.lastAction === 'whip'
     && afterPat.rate < beforePat.rate * 0.85
@@ -559,14 +557,34 @@ app.whenReady().then(() => {
     if (typeof dx !== 'number' || typeof dy !== 'number') return
     if (!Number.isFinite(dx) || !Number.isFinite(dy)) return
     const [x, y] = win.getPosition()
-    win.setPosition(
-      Math.round(x + Math.max(-300, Math.min(300, dx))),
-      Math.round(y + Math.max(-300, Math.min(300, dy))),
-    )
+    const area = screen.getDisplayNearestPoint({ x, y }).workArea
+    const nx = Math.round(clamp(x + Math.max(-800, Math.min(800, dx)), area.x, area.x + area.width - WINDOW_W))
+    const ny = Math.round(clamp(y + Math.max(-800, Math.min(800, dy)), area.y, area.y + area.height - WINDOW_H))
+    win.setPosition(nx, ny)
   })
+  ipcMain.on('move-to', (_event, x, y) => {
+    if (!win || win.isDestroyed()) return
+    if (typeof x !== 'number' || typeof y !== 'number') return
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return
+    const area = screen.getDisplayNearestPoint({ x: Math.round(x), y: Math.round(y) }).workArea
+    const nx = Math.round(clamp(x, area.x, area.x + area.width - WINDOW_W))
+    const ny = Math.round(clamp(y, area.y, area.y + area.height - WINDOW_H))
+    win.setPosition(nx, ny)
+  })
+  ipcMain.handle('get-layout', () => {
+    if (!win || win.isDestroyed()) return { x: 0, y: 0, w: WINDOW_W, h: WINDOW_H, work: screen.getPrimaryDisplay().workArea }
+    const [x, y] = win.getPosition()
+    const area = screen.getDisplayNearestPoint({ x, y }).workArea
+    return { x, y, w: WINDOW_W, h: WINDOW_H, work: area }
+  })
+  ipcMain.handle('cursor-point', () => screen.getCursorScreenPoint())
   ipcMain.handle('list-music', () => listTracks())
   ipcMain.handle('get-state', () => ({ muted, alwaysOnTop }))
 })
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value))
+}
 
 app.on('before-quit', saveNow)
 app.on('window-all-closed', () => app.quit())

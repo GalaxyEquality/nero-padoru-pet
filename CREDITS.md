@@ -2,18 +2,16 @@
 
 ## 默认音乐
 
-- 名称：Happy Loop
-- 作者：wipics
-- 来源：<https://opengameart.org/content/happy-loop>
-- 文件：`assets/happy-loop.mp3`
-- 许可：[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)（页面同时标明 Public Domain）
-
-桌宠循环播放这段音乐，并把 `playbackRate` 锁在转速上（约 0.35 倍到 8 倍）。
+- 文件：`assets/padoru-audio.mp3`
+- 来源：使用者提供的素材包，按原文件引用
+- 播放：循环，默认音量 0.5，`playbackRate` 锁在转速上（约 0.35 倍到 8 倍）
 
 如果这个文件无法播放，会退回一段写在 `renderer.js` 里的原创短旋律，同样跟着转速变快。
 
 ## 画面
 
-窗口只循环三个姿势，大约 0.75 秒一圈，脚留在下面。正面 `assets/nero-pose1.png` 是使用者提供的原图，只裁掉白边和角落界面，没有重画脸、袋子或帽子。第二个姿势是这张图的水平翻转。背面是 `assets/nero-pose3.png`（手臂收在衣服里，袋子和帽球都在右）。没有使用视频文件。
+转圈是 `assets/frames/frame-0.png` 到 `frame-3.png`，顺序即播放顺序，每帧 100ms，一圈 0.4 秒。动作序列在 `assets/actions/`，使用 PNG 逐帧，不使用 GIF。素材按原样复制，没有重裁、描边、重排或重画。
+
+本包没有 Saber Alter 彩蛋。
 
 Freesound 上一些节日循环是 CC BY-NC，不能放进这个公开仓库，所以没有使用。

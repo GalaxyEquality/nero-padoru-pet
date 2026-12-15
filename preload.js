@@ -4,6 +4,15 @@ contextBridge.exposeInMainWorld('pet', {
   moveBy(dx, dy) {
     ipcRenderer.send('move-by', dx, dy)
   },
+  moveTo(x, y) {
+    ipcRenderer.send('move-to', x, y)
+  },
+  getLayout() {
+    return ipcRenderer.invoke('get-layout')
+  },
+  cursorPoint() {
+    return ipcRenderer.invoke('cursor-point')
+  },
   listMusic() {
     return ipcRenderer.invoke('list-music')
   },
