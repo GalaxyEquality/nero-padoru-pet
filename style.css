@@ -50,7 +50,7 @@ body {
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  transform-origin: 55.2% 100%;
+  transform-origin: 50% 70%;
   pointer-events: none;
   -webkit-user-drag: none;
   visibility: hidden;

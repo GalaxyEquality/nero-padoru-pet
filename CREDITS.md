@@ -14,6 +14,6 @@
 
 ## 画面
 
-窗口里的正面是 `assets/nero.png`：金发辫子、绿眼睛、圣诞帽、红裙子、白袋子。侧面 `assets/nero-side.png` 和背面 `assets/nero-back.png` 只从这张图的颜色和轮廓推出来，脚的位置对齐，不是从视频里拆的帧。她绕竖直轴原地转向，不会把整张图像风车一样转过去。
+窗口按正面、侧面、背面、另一侧循环切换，脚留在下面，不是把一张图旋转成风车。三张图是按使用者提供的参考图生成的同比例全身：`assets/nero-front.png`、`assets/nero-side.png`、`assets/nero-back.png`。另一侧是侧面的水平翻转。没有使用视频里的帧。
 
 Freesound 上一些节日循环是 CC BY-NC，不能放进这个公开仓库，所以没有使用。

@@ -365,22 +365,20 @@ function restoreOrnaments() {
 
 function applyYaw(yaw) {
   const a = ((yaw % 360) + 360) % 360
-  const rad = a * Math.PI / 180
-  const c = Math.cos(rad)
-  const s = Math.sin(rad)
-  const thresh = 0.42
   let mode = 'front'
-  if (c <= -thresh) mode = 'back'
-  else if (c < thresh) mode = 'side'
-  const flip = s < 0 ? -1 : 1
+  let flip = false
+  if (a >= 45 && a < 135) mode = 'side'
+  else if (a >= 135 && a < 225) mode = 'back'
+  else if (a >= 225 && a < 315) {
+    mode = 'side'
+    flip = true
+  }
   const map = { front: viewFront, side: viewSide, back: viewBack }
   for (const [name, el] of Object.entries(map)) {
-    el.style.visibility = name === mode ? 'visible' : 'hidden'
+    const on = name === mode
+    el.style.visibility = on ? 'visible' : 'hidden'
+    if (on) el.style.transform = flip ? 'scaleX(-1)' : 'none'
   }
-  const el = map[mode]
-  if (mode === 'side') el.style.transform = `scaleX(${flip})`
-  else if (mode === 'front') el.style.transform = `scaleX(${Math.max(c, thresh)})`
-  else el.style.transform = `scaleX(${flip * Math.max(-c, thresh)})`
   appEl.dataset.facing = mode
 }
 
