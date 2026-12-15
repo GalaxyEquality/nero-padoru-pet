@@ -14,6 +14,6 @@
 
 ## 画面
 
-窗口按六步原地转一圈，每步时间相同：正面、左侧面、后侧、背面，再从另一侧转回正面。用到的图是 `assets/nero-front.png`、`assets/nero-side.png`、`assets/nero-back-quarter.png`、`assets/nero-back.png`。另一侧是后侧和侧面的水平翻转。这些图按使用者的参考图生成，没有使用视频里的帧。
+窗口只循环三个姿势，大约 0.75 秒一圈，脚留在下面。正面是 `assets/nero-pose1.png`（举起的手、另一只手拎着左边的袋子、帽球在右）。第二个姿势是这张图的水平翻转。背面是 `assets/nero-pose3.png`（手臂收在衣服里，袋子和帽球都在右）。图按使用者的参考图生成，没有使用视频文件。
 
 Freesound 上一些节日循环是 CC BY-NC，不能放进这个公开仓库，所以没有使用。

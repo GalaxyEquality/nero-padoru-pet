@@ -1,14 +1,12 @@
 const MIN_RATE = 0.35
 const MAX_RATE = 8
-const BASE_DEG_PER_SEC = 360
+const BASE_DEG_PER_SEC = 480
 const DIZZY_RATE = 4
 const FLICK_PX_PER_MS = 0.85
 
 const appEl = document.getElementById('app')
 const sprite = document.getElementById('sprite')
 const viewFront = document.getElementById('view-front')
-const viewSide = document.getElementById('view-side')
-const viewBackQuarter = document.getElementById('view-back-quarter')
 const viewBack = document.getElementById('view-back')
 const comboEl = document.getElementById('combo')
 const moodEl = document.getElementById('mood')
@@ -364,30 +362,15 @@ function restoreOrnaments() {
   document.querySelectorAll('.ornament.gone').forEach((el) => el.classList.remove('gone'))
 }
 
-const TURN_FRAMES = [
-  { el: () => viewFront, flip: false, facing: 'front' },
-  { el: () => viewSide, flip: false, facing: 'side' },
-  { el: () => viewBackQuarter, flip: false, facing: 'back' },
-  { el: () => viewBack, flip: false, facing: 'back' },
-  { el: () => viewBackQuarter, flip: true, facing: 'back' },
-  { el: () => viewSide, flip: true, facing: 'side' },
-]
-
 function applyYaw(yaw) {
   const a = ((yaw % 360) + 360) % 360
-  const frame = TURN_FRAMES[Math.floor(a / 60) % TURN_FRAMES.length]
-  const shown = new Set()
-  for (const step of TURN_FRAMES) {
-    const el = step.el()
-    if (shown.has(el)) continue
-    shown.add(el)
-    el.style.visibility = 'hidden'
-    el.style.transform = 'none'
-  }
-  const current = frame.el()
-  current.style.visibility = 'visible'
-  current.style.transform = frame.flip ? 'scaleX(-1)' : 'none'
-  appEl.dataset.facing = frame.facing
+  const step = Math.floor(a / 120) % 3
+  const showFront = step !== 2
+  viewFront.style.visibility = showFront ? 'visible' : 'hidden'
+  viewBack.style.visibility = showFront ? 'hidden' : 'visible'
+  viewFront.style.transform = step === 1 ? 'scaleX(-1)' : 'none'
+  viewBack.style.transform = 'none'
+  appEl.dataset.facing = showFront ? 'front' : 'back'
 }
 
 function render(now) {

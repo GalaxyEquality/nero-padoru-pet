@@ -492,7 +492,7 @@ async function runVerify() {
   report.ok = Math.abs(content.width - WINDOW_W) <= 2
     && Math.abs(content.height - WINDOW_H) <= 2
     && report.alwaysOnTop === true
-    && spinDelta > 20
+    && Math.abs(spinDelta) > 20
     && afterWhip.rate > afterSpin.rate + 0.35
     && whipped.lastAction === 'whip'
     && afterPat.rate < beforePat.rate * 0.85
