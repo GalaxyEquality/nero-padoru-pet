@@ -1,0 +1,205 @@
+html,
+body {
+  margin: 0;
+  width: 240px;
+  height: 280px;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#app {
+  position: relative;
+  width: 240px;
+  height: 280px;
+  overflow: hidden;
+  cursor: grab;
+  font-family: "WenQuanYi Micro Hei", "Droid Sans Fallback", "Noto Sans CJK SC", sans-serif;
+}
+
+#app.dragging {
+  cursor: grabbing;
+}
+
+#pet {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: visible;
+}
+
+#fx,
+#streak {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#streak {
+  inset: auto;
+  height: 8px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff 18%, #ffe0e6 70%, rgba(255, 255, 255, 0));
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
+  opacity: 0;
+  z-index: 4;
+  transform-origin: left center;
+}
+
+#streak.show {
+  animation: whipflash 320ms ease-out;
+}
+
+@keyframes whipflash {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+#combo,
+#mood {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+#combo {
+  top: 2px;
+  font-family: "Trebuchet MS", Verdana, "WenQuanYi Micro Hei", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: #fffdf8;
+  -webkit-text-stroke: 5px #c42334;
+  paint-order: stroke fill;
+  visibility: hidden;
+}
+
+#combo.pop {
+  animation: pop 280ms ease-out;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.72); opacity: 0; }
+  70% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+#mood {
+  top: 32px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  -webkit-text-stroke: 3px #5c3a42;
+  paint-order: stroke fill;
+}
+
+.ornament {
+  transition: opacity 140ms linear;
+}
+
+.ornament.gone {
+  opacity: 0;
+}
+
+.spiral-eyes,
+.happy-eyes,
+.happy-mouth {
+  display: none;
+}
+
+#app.dizzy .eye-open,
+#app.happy .eye-open,
+#app.happy .mouth {
+  display: none;
+}
+
+#app.dizzy .spiral-eyes {
+  display: block;
+}
+
+#app.happy .spiral-eyes {
+  display: none;
+}
+
+#app.happy .happy-eyes,
+#app.happy .happy-mouth {
+  display: block;
+}
+
+#app.happy .blush {
+  opacity: 0.95;
+}
+
+.heart-wrap {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  animation: float-up 900ms ease-out forwards;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.heart {
+  width: 10px;
+  height: 10px;
+  background: #ff5d7a;
+  transform: rotate(45deg);
+  position: absolute;
+  left: 2px;
+  top: 2px;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #ff5d7a;
+  border-radius: 50%;
+}
+
+.heart::before { left: -5px; }
+.heart::after { top: -5px; }
+
+@keyframes float-up {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(var(--dx, 0px), -52px) scale(1); opacity: 0; }
+}
+
+.spark {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+  animation: spark-out 860ms ease-out forwards;
+}
+
+.spark.star {
+  width: 12px;
+  height: 12px;
+  background: #ffe27a;
+  clip-path: polygon(50% 0%, 62% 35%, 100% 35%, 69% 57%, 81% 100%, 50% 74%, 19% 100%, 31% 57%, 0% 35%, 38% 35%);
+}
+
+.spark.bell {
+  width: 9px;
+  height: 8px;
+  border-radius: 0 0 8px 8px;
+  background: #f2c14d;
+  box-shadow: 0 -3px 0 0 #f2c14d;
+}
+
+.spark.flung {
+  animation-duration: 620ms;
+}
+
+@keyframes spark-out {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx, 12px), var(--dy, -40px)) scale(0.35) rotate(40deg); opacity: 0; }
+}

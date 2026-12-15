@@ -1,0 +1,21 @@
+{
+  "name": "nero-padoru-pet",
+  "version": "1.0.0",
+  "description": "会自己转圈的尼禄桌宠，抽打加速，音乐跟着变快",
+  "main": "main.js",
+  "author": "GalaxyEquality",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GalaxyEquality/nero-padoru-pet.git"
+  },
+  "scripts": {
+    "start": "electron ."
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "electron": "33.4.11"
+  }
+}

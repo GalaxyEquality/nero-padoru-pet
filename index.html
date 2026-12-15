@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>尼禄桌宠</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <svg id="pet" viewBox="0 0 240 280" width="240" height="280" aria-label="尼禄">
+      <ellipse cx="120" cy="258" rx="54" ry="9" fill="rgba(40,18,22,0.22)" pointer-events="none"/>
+      <g id="sprite">
+        <ellipse cx="120" cy="122" rx="56" ry="58" fill="#e2a428" stroke="#c48a16" stroke-width="2"/>
+        <ellipse cx="74" cy="148" rx="18" ry="26" fill="#e2a428" stroke="#c48a16" stroke-width="2"/>
+        <ellipse cx="166" cy="148" rx="18" ry="26" fill="#e2a428" stroke="#c48a16" stroke-width="2"/>
+
+        <path d="M90 162 C78 176 64 208 72 232 L168 232 C176 208 162 176 150 162 Q120 178 90 162 Z" fill="#e5394a" stroke="#b42334" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M78 214 Q120 228 162 214 L168 232 L72 232 Z" fill="#fff6ee"/>
+        <path d="M104 176 Q112 208 108 226" stroke="#ff8d96" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.45"/>
+
+        <ellipse cx="78" cy="188" rx="13" ry="22" fill="#e5394a" stroke="#b42334" stroke-width="1.5" transform="rotate(16 78 188)"/>
+        <ellipse cx="74" cy="204" rx="10" ry="14" fill="#ffe0cc" stroke="#e7b89a" stroke-width="1.4" transform="rotate(16 74 204)"/>
+        <circle cx="70" cy="218" r="9" fill="#ffe0cc" stroke="#e7b89a" stroke-width="1.4"/>
+        <ellipse cx="72" cy="210" rx="9" ry="4" fill="#fff6ee"/>
+
+        <ellipse cx="164" cy="162" rx="12" ry="20" fill="#e5394a" stroke="#b42334" stroke-width="1.5" transform="rotate(-48 164 162)"/>
+        <ellipse cx="176" cy="146" rx="9" ry="13" fill="#ffe0cc" stroke="#e7b89a" stroke-width="1.4" transform="rotate(-48 176 146)"/>
+        <circle cx="186" cy="132" r="9" fill="#ffe0cc" stroke="#e7b89a" stroke-width="1.4"/>
+        <ellipse cx="180" cy="140" rx="8" ry="3.5" fill="#fff6ee" transform="rotate(-48 180 140)"/>
+
+        <path d="M88 226 h20 v10 q0 8 -10 8 q-10 0 -10 -8 z" fill="#4a332f"/>
+        <path d="M132 226 h20 v10 q0 8 -10 8 q-10 0 -10 -8 z" fill="#4a332f"/>
+        <ellipse cx="98" cy="226" rx="12" ry="4.5" fill="#fff6ee"/>
+        <ellipse cx="142" cy="226" rx="12" ry="4.5" fill="#fff6ee"/>
+
+        <ellipse cx="120" cy="158" rx="26" ry="10" fill="#fff6ee"/>
+        <ellipse cx="104" cy="168" rx="13" ry="7" fill="#9e1c32" transform="rotate(-18 104 168)"/>
+        <ellipse cx="136" cy="168" rx="13" ry="7" fill="#9e1c32" transform="rotate(18 136 168)"/>
+        <circle cx="120" cy="168" r="5.5" fill="#c43848"/>
+
+        <g class="ornament" id="bell">
+          <circle cx="120" cy="186" r="7.5" fill="#f2c14d" stroke="#d7a53a" stroke-width="1.2"/>
+          <circle cx="117.5" cy="183.5" r="2.1" fill="#fff6d0"/>
+          <rect x="117.5" y="192.5" width="5" height="3.5" rx="1" fill="#d7a53a"/>
+        </g>
+
+        <g id="head">
+          <circle cx="120" cy="104" r="42" fill="#ffe0cc" stroke="#e7b89a" stroke-width="1.6"/>
+          <path d="M80 108 C82 64 158 64 160 108 C146 94 134 100 120 88 C106 100 94 94 80 108 Z" fill="#f0b429" stroke="#c48a16" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M78 102 C64 116 66 146 84 150 C90 132 88 114 86 104 Z" fill="#f0b429" stroke="#c48a16" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M162 102 C176 116 174 146 156 150 C150 132 152 114 154 104 Z" fill="#f0b429" stroke="#c48a16" stroke-width="1.5" stroke-linejoin="round"/>
+          <ellipse cx="104" cy="78" rx="16" ry="8" fill="#ffe7a8" opacity="0.9"/>
+
+          <g class="ornament" id="star-clip">
+            <polygon points="156,58 160.2,68.4 171,69.2 162.6,76.4 165.2,87 156,81.2 146.8,87 149.4,76.4 141,69.2 151.8,68.4" fill="#ffe58a" stroke="#e0b03a" stroke-width="1"/>
+          </g>
+
+          <g class="eye-open">
+            <ellipse cx="104" cy="112" rx="11" ry="12.5" fill="#fff"/>
+            <ellipse cx="136" cy="112" rx="11" ry="12.5" fill="#fff"/>
+            <ellipse class="pupil" cx="106.5" cy="114" rx="6" ry="7" fill="#2c241c"/>
+            <ellipse class="pupil" cx="138.5" cy="114" rx="6" ry="7" fill="#2c241c"/>
+            <circle cx="108.5" cy="110.5" r="2.2" fill="#fff"/>
+            <circle cx="140.5" cy="110.5" r="2.2" fill="#fff"/>
+            <circle cx="104.2" cy="116.5" r="1" fill="#fff" opacity="0.8"/>
+            <circle cx="136.2" cy="116.5" r="1" fill="#fff" opacity="0.8"/>
+          </g>
+          <g class="spiral-eyes">
+            <path d="M104 112 m0 0 c2.2 -0.4 3.6 1.8 2.6 3.6 c-1.2 2.4 -4.4 2.8 -6.2 1.2 c-2.4 -2 -2.6 -6.2 -0.6 -8.6 c2.4 -3 7.2 -3.2 9.8 -0.8" fill="none" stroke="#2c241c" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M136 112 m0 0 c2.2 -0.4 3.6 1.8 2.6 3.6 c-1.2 2.4 -4.4 2.8 -6.2 1.2 c-2.4 -2 -2.6 -6.2 -0.6 -8.6 c2.4 -3 7.2 -3.2 9.8 -0.8" fill="none" stroke="#2c241c" stroke-width="1.7" stroke-linecap="round"/>
+          </g>
+          <g class="happy-eyes">
+            <path d="M94 112 Q104 102 114 112" fill="none" stroke="#2c241c" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M126 112 Q136 102 146 112" fill="none" stroke="#2c241c" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <ellipse class="blush" cx="88" cy="124" rx="8" ry="4.2" fill="#ff9aaf" opacity="0.72"/>
+          <ellipse class="blush" cx="152" cy="124" rx="8" ry="4.2" fill="#ff9aaf" opacity="0.72"/>
+          <path class="mouth" d="M110 128 Q120 136 130 128" fill="none" stroke="#c46a6a" stroke-width="2.1" stroke-linecap="round"/>
+          <path class="happy-mouth" d="M106 126 Q120 142 134 126" fill="none" stroke="#c46a6a" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+
+        <rect id="hit-body" data-zone="body" x="64" y="156" width="112" height="78" fill="none" pointer-events="all"/>
+        <circle id="hit-head" data-zone="head" cx="120" cy="104" r="48" fill="none" pointer-events="all"/>
+      </g>
+    </svg>
+    <div id="streak"></div>
+    <div id="fx"></div>
+    <div id="combo"></div>
+    <div id="mood"></div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
