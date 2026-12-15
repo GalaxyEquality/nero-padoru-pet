@@ -14,6 +14,6 @@
 
 ## 画面
 
-窗口按正面、侧面、背面、另一侧循环切换，脚留在下面，不是把一张图旋转成风车。三张图是按使用者提供的参考图生成的同比例全身：`assets/nero-front.png`、`assets/nero-side.png`、`assets/nero-back.png`。另一侧是侧面的水平翻转。没有使用视频里的帧。
+窗口按六步原地转一圈，每步时间相同：正面、左侧面、后侧、背面，再从另一侧转回正面。用到的图是 `assets/nero-front.png`、`assets/nero-side.png`、`assets/nero-back-quarter.png`、`assets/nero-back.png`。另一侧是后侧和侧面的水平翻转。这些图按使用者的参考图生成，没有使用视频里的帧。
 
 Freesound 上一些节日循环是 CC BY-NC，不能放进这个公开仓库，所以没有使用。
