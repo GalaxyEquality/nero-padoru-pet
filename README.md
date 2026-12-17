@@ -4,6 +4,12 @@
 
 窗口没有边框，背景透明，默认置顶，不进任务栏，大约 200×220，关掉再打开会回到上次的位置。
 
+## Codex / Orca 桌宠版
+
+![Padoru Nero preview](codex-pet/preview.gif)
+
+不想装完整桌宠的话，[codex-pet/](codex-pet/) 文件夹里有 Codex / Orca 格式的宠物包：下载 `pet.json` 和 `spritesheet.webp`，导入桌宠设置即可；或解压到 `~/.codex/pets/padoru-nero/` 后在设置里刷新选择。工作时她会转圈，失败时晕头转向，等待时睡觉。动作对照和安装说明见 [codex-pet/README.md](codex-pet/README.md)。
+
 ## 运行
 
 需要 Node.js 18 或更新版本。
