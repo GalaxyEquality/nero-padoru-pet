@@ -1,0 +1,22 @@
+{
+  "id": "padoru-nero",
+  "displayName": "Padoru Nero",
+  "description": "Padoru Nero, the spinning Christmas emperor. She spins while you work, gets dizzy when things fail, and naps while waiting. Fan-made, unofficial.",
+  "spriteVersionNumber": 1,
+  "spritesheetPath": "spritesheet.webp",
+  "tags": [
+    "anime",
+    "fate",
+    "nero",
+    "padoru",
+    "christmas",
+    "spinning",
+    "chibi"
+  ],
+  "vibes": [
+    "chaotic",
+    "cute",
+    "festive"
+  ],
+  "kind": "anime character"
+}
