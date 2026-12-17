@@ -1,8 +1,8 @@
 {
   "id": "padoru-nero",
   "displayName": "Padoru Nero",
-  "description": "Padoru Nero, the spinning Christmas emperor. She spins while you work, gets dizzy when things fail, and naps while waiting. Fan-made, unofficial.",
-  "spriteVersionNumber": 1,
+  "description": "Padoru 尼禄，会转圈的圣诞皇帝。工作时转圈，失败时晕头转向，等待时睡觉，还会看向你的鼠标。同人作品，非官方。/ Padoru Nero, the spinning Christmas emperor. She spins while you work, gets dizzy when things fail, naps while waiting, and looks toward your pointer. Fan-made, unofficial.",
+  "spriteVersionNumber": 2,
   "spritesheetPath": "spritesheet.webp",
   "tags": [
     "anime",

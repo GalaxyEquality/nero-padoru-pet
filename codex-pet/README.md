@@ -2,8 +2,10 @@
 
 ![preview](preview.gif)
 
+Padoru 尼禄，会转圈的圣诞皇帝。工作时转圈，失败时晕头转向，等待时睡觉，还会看向你的鼠标。
+
 Padoru Nero, the spinning Christmas emperor, as a Codex / Orca desktop pet.
-She spins while you work, gets dizzy when things fail, and naps while waiting.
+She spins while you work, gets dizzy when things fail, naps while waiting, and looks toward your pointer (sprite v2, 16 look directions).
 
 ## Install
 
@@ -39,3 +41,4 @@ Spritesheet: 1536×1872, 8×9 grid of 192×208 cells (v1).
 
 Unofficial fan work. Nero Claudius and Fate belong to TYPE-MOON / Aniplex.
 Not for commercial use.
+| 9–10 | look | 16 directions toward pointer |
