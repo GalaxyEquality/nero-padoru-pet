@@ -34,11 +34,11 @@ Then refresh pets in Settings and select **Padoru Nero**.
 | 6 | waiting | sleeping |
 | 7 | running | **the Padoru spin** |
 | 8 | review | swaying |
+| 9–10 | look | 16 directions toward pointer |
 
-Spritesheet: 1536×1872, 8×9 grid of 192×208 cells (v1).
+Spritesheet: 1536×2288, 8×11 grid of 192×208 cells (sprite v2).
 
 ## Note
 
 Unofficial fan work. Nero Claudius and Fate belong to TYPE-MOON / Aniplex.
 Not for commercial use.
-| 9–10 | look | 16 directions toward pointer |
